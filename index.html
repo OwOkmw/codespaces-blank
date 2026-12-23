@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>다시봄 — 오답노트</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="다시봄 홈">
+          <span class="brand-mark">봄</span>
+          <span>다시봄<span class="brand-period">.</span></span>
+        </a>
+        <p class="sidebar-caption">나의 학습 공간</p>
+        <nav class="main-nav" aria-label="주 메뉴">
+          <button class="nav-link active" data-view="home"><span class="nav-icon">⌂</span>대시보드</button>
+          <button class="nav-link" data-view="review"><span class="nav-icon">↻</span>오늘의 복습<span id="nav-due" class="nav-count">0</span></button>
+          <button class="nav-link" data-view="library"><span class="nav-icon">▤</span>오답 목록</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-tip">
+            <span class="tip-spark">✳</span>
+            <p>틀린 순간은<br /><strong>성장의 시작</strong>이에요.</p>
+            <span class="tip-sub">하나씩 다시 보면 충분해요.</span>
+          </div>
+          <div class="profile">
+            <div class="avatar">나</div>
+            <div><strong>나의 공부</strong><small>꾸준히, 다시봄</small></div>
+            <span class="profile-more">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">나의 학습 공간 <span>/</span> <strong id="topbar-section">대시보드</strong></div>
+          <div class="topbar-right">
+            <span class="today-label" id="today-label"></span>
+            <button class="button button-primary button-small" id="open-add"><span>＋</span> 오답 기록</button>
+          </div>
+        </header>
+
+        <section class="view active" id="home-view">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">YOUR STUDY, YOUR PACE</p>
+              <h1>안녕하세요, 오늘도 <span>다시봄</span> 🌱</h1>
+              <p class="page-description">틀린 문제를 다시 보는 작은 습관이 합격에 가까워져요.</p>
+            </div>
+            <div class="streak-pill"><span>✦</span> 차근차근 쌓아가는 중</div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>전체 오답</span><span class="stat-icon lilac">▤</span></div>
+              <div class="stat-value" id="stat-total">0<span>개</span></div>
+              <p>기록한 문제</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>오늘 복습</span><span class="stat-icon peach">↻</span></div>
+              <div class="stat-value" id="stat-due">0<span>개</span></div>
+              <p>다시 볼 문제</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>복습 완료</span><span class="stat-icon mint">✓</span></div>
+              <div class="stat-value" id="stat-reviewed">0<span>회</span></div>
+              <p>지금까지 학습한 횟수</p>
+            </article>
+            <article class="stat-card progress-stat">
+              <div class="stat-top"><span>다시 만날 문제</span><span class="stat-icon blue">✦</span></div>
+              <div class="stat-value" id="stat-mastered">0<span>개</span></div>
+              <p>3회 이상 맞힌 문제</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel today-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">LET'S REVIEW</p><h2>오늘의 복습</h2></div>
+                <button class="text-button" data-go="review">복습하러 가기 <span>→</span></button>
+              </div>
+              <div id="home-review-content"></div>
+            </section>
+            <section class="panel recent-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">KEEP IT UP</p><h2>최근에 기록한 오답</h2></div>
+                <button class="text-button" data-go="library">전체 보기 <span>→</span></button>
+              </div>
+              <div id="recent-list"></div>
+            </section>
+          </div>
+          <section class="quote-banner">
+            <div class="quote-icon">✳</div>
+            <div><strong>틀린 문제는 가장 좋은 공부 재료예요.</strong><p>기억이 희미해지기 전에 다시 떠올리면 더 오래 기억할 수 있어요.</p></div>
+            <span class="banner-doodle">✦</span>
+          </section>
+        </section>
+
+        <section class="view" id="review-view">
+          <div class="page-heading">
+            <div><p class="eyebrow">SPACED REPETITION</p><h1>오늘의 복습</h1><p class="page-description">정답을 떠올려 본 뒤, 기억나는 정도를 선택해 주세요.</p></div>
+          </div>
+          <div id="review-stage"></div>
+        </section>
+
+        <section class="view" id="library-view">
+          <div class="page-heading library-heading">
+            <div><p class="eyebrow">YOUR WRONG ANSWERS</p><h1>오답 목록</h1><p class="page-description">기록한 문제를 확인하고, 다시 복습해 보세요.</p></div>
+            <button class="button button-primary" id="open-add-library">＋ 오답 기록</button>
+          </div>
+          <section class="panel library-panel">
+            <div class="library-tools">
+              <div class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="문제, 과목, 키워드 검색" aria-label="오답 검색" /></div>
+              <select id="subject-filter" aria-label="과목 필터"><option value="">모든 과목</option></select>
+              <span class="result-count" id="result-count">0개</span>
+            </div>
+            <div id="library-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="add-dialog" class="add-dialog">
+      <form id="add-form">
+        <div class="dialog-heading"><div><p class="eyebrow">SAVE YOUR MISTAKE</p><h2>오답 기록하기</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="닫기">×</button></div>
+        <p class="dialog-description">틀린 문제를 적어 두면, 다시봄이 복습할 때를 챙겨드릴게요.</p>
+        <label>과목 또는 자격증 이름<input name="subject" required maxlength="40" placeholder="예: 정보처리기사 · 데이터베이스" /></label>
+        <label>문제 내용<textarea name="question" required maxlength="1000" rows="3" placeholder="틀렸던 문제를 적어 주세요."></textarea></label>
+        <label>정답<textarea name="answer" required maxlength="1000" rows="2" placeholder="정답을 적어 주세요."></textarea></label>
+        <label>기억할 점 <span class="optional">(선택)</span><textarea name="note" maxlength="1000" rows="2" placeholder="왜 틀렸는지, 어떤 개념을 기억할지 적어 보세요."></textarea></label>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" id="cancel-dialog">취소</button><button class="button button-primary" type="submit">오답 저장하기 <span>→</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
